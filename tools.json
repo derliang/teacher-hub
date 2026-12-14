@@ -57,6 +57,15 @@
       "versionJson": "https://derliang.github.io/comment-helper/version.json",
       "dateFromVersionJson": true,
       "dateEvidence": "version.json version and releaseDate"
+    },
+    {
+      "id": "zero-credit-checker",
+      "version": "0.7.0",
+      "releaseDate": "2026-12-15",
+      "source": "https://github.com/derliang/zero-credit-checker",
+      "versionJson": "https://derliang.github.io/zero-credit-checker/version.json",
+      "dateFromVersionJson": true,
+      "dateEvidence": "version.json version and releaseDate"
     }
   ]
 }
