@@ -334,7 +334,7 @@ a.card:hover .go svg{translate:3px 0}
 <div class="wrap"><p class="empty" id="empty" role="status" hidden>沒有符合的工具，請換個關鍵字試試。</p></div>
 </main>
 
-<footer class="foot-site"><div class="wrap"><div class="fhead"><strong>Teacher Hub · Made for Teachers</strong><a class="top-link" href="#top">回到頂端 ↑</a></div><p class="fnote">每一個小工具，都是為了讓老師的日常更輕鬆。</p><div class="flegal"><span class="cr">© 2026 derliang｜保留所有權利｜限非營利使用｜<a href="https://github.com/derliang/teacher-hub/blob/main/LICENSE.md" target="_blank" rel="noopener">授權說明</a></span><span class="version-meta" id="site-version" aria-live="polite">首頁版本 v1.25.0｜更新日期 2026-12-15</span></div></div></footer>
+<footer class="foot-site"><div class="wrap"><div class="fhead"><strong>Teacher Hub · Made for Teachers</strong><a class="top-link" href="#top">回到頂端 ↑</a></div><p class="fnote">每一個小工具，都是為了讓老師的日常更輕鬆。</p><div class="flegal"><span class="cr">© 2026 derliang｜保留所有權利｜限非營利使用｜<a href="https://github.com/derliang/teacher-hub/blob/main/LICENSE.md" target="_blank" rel="noopener">授權說明</a></span><span class="version-meta" id="site-version" aria-live="polite">首頁版本 v1.26.0｜更新日期 2026-12-15</span></div></div></footer>
 
 <script>
 fetch('./site.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('metadata');return r.json()}).then(m=>{if(/^\d+\.\d+\.\d+$/.test(m.version)&&/^\d{4}-\d{2}-\d{2}$/.test(m.updated)){document.getElementById('site-version').textContent='首頁版本 v'+m.version+'｜更新日期 '+m.updated}}).catch(()=>{});

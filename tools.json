@@ -7,6 +7,8 @@
       "version": "3.8.2",
       "releaseDate": "2026-12-02",
       "source": "https://github.com/derliang/seat-helper",
+      "versionJson": "https://derliang.github.io/seat-helper/version.json",
+      "dateFromVersionJson": true,
       "dateEvidence": "README.md version release entry"
     },
     {
@@ -14,6 +16,8 @@
       "version": "2.14",
       "releaseDate": "2026-11-08",
       "source": "https://github.com/derliang/cleaning-helper",
+      "versionJson": "https://derliang.github.io/cleaning-helper/version.json",
+      "dateFromVersionJson": true,
       "dateEvidence": "Version-specific release commit for index.html"
     },
     {
@@ -21,6 +25,8 @@
       "version": "2.30.3",
       "releaseDate": "2026-11-19",
       "source": "https://github.com/derliang/exam-helper-clock",
+      "versionJson": "https://derliang.github.io/exam-helper-clock/version.json",
+      "dateFromVersionJson": true,
       "dateEvidence": "index.html APP_VERSION and APP_DATE"
     },
     {
@@ -29,6 +35,7 @@
       "releaseDate": "2026-11-15",
       "source": "https://github.com/derliang/teacher-notes-web",
       "versionJson": "https://derliang.github.io/teacher-notes-web/version.json",
+      "dateFromVersionJson": true,
       "dateEvidence": "version.json version and the commit that first set it"
     },
     {
