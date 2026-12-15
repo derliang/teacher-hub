@@ -56,13 +56,13 @@
 ## 8. 每張工具卡片的最新版號與發布日期（2026-10-15 起）
 - **每張卡片**必須顯示「v版本號｜發布：YYYY-MM-DD」，指該工具本身最近一次正式發布，不是 Teacher Hub 的發布日期。
 - `tools.json` 是各工具版本資訊的唯一來源；`index.html` 每張卡片保留對應的備援文字。修改時兩者須一致。
-- **即時層（2026-12-15 起）**：首頁載入時先套 `tools.json`，再讀 `dateFromVersionJson` 為真的工具自己發布的 `version.json`（必須是 `https://derliang.github.io/<repo>/…version.json`，且 `source` 為同名 repo）。只在版號較新、`releaseDate` 有效、不晚於臺灣今天、不早於 `tools.json` 記錄時顯示；否則保留 `tools.json`。這只改畫面，不寫回 `tools.json`；寫回仍由第 9 節的排程負責。沒有自帶發布日的工具不走即時層，不得在前端推測日期。
+- **即時層（2026-12-15 起）**：首頁載入時先套 `tools.json`，再讀 `dateFromVersionJson` 為真的工具自己發布的 `version.json`（必須是 `https://derliang.github.io/<repo>/…version.json`，且 `source` 為同名 repo）。只在版號較新、`releaseDate` 有效、不晚於臺灣今天、不早於 `tools.json` 記錄時顯示；否則保留 `tools.json`。這只改畫面，不寫回 `tools.json`；寫回仍由第 9 節的排程負責。2026-12-15 起八個工具都走即時層（v1.26.0）：座位、掃地、段考在各自的部署流程把版號與發布日寫成 `version.json`（規則與第 9 節的專用規則相同），老師隨手記由該 repo 的 Stamp release date 流程在 `version.json` 補上 `releaseDate`。沒有自帶發布日的工具不走即時層，不得在前端推測日期。
 - 來源優先順序：正式版程式的集中版號／版本日期常數，其次該 Repo 的可靠發布紀錄（Release、Tag、README 版本日及與版本發布相符的 commit）。**GitHub 最近 commit 日期不一定是發布日**，不得直接冒充。
 - 部分程式的 HTML `<title>` 可能與版本常數不同步（段考小幫手曾因此停在 v2.22.1，已於 v2.28.3 改為由 `APP_VERSION` 產生）；一律以程式的版本常數為準，不看靜態標題。
 - 每次原工具正式發版後，接手者核對公開版與 GitHub 原始碼、確認版本日期，再更新 `tools.json` 與 HTML 備援文字；若缺少可靠日期，先查證，**不得填今天日期或憑空推測**。
 - 工具版本資訊更新不改變其他卡片，也不代表入口網站功能改版；但入口網站本身有提交變更時，仍應按照第 4 節更新首頁版號、更新紀錄與日期。
 - 新增工具上架時，同時：① 在 `tools.json` 加一筆（`id`、`version`、`releaseDate`、`source` 為 `https://github.com/derliang/<repo>`、`versionJson` 為 `https://derliang.github.io/<repo>/version.json`，需為本人帳號下的網址）；② 卡片 `.app-meta` 加 `data-tool="<id>"`。通用規則：版號讀 `version.json`，發布日取「第一個把 version.json 改成現版」的提交的台灣日期。若新工具沒有 `version.json`，須先經擁有者同意擴充腳本，否則該工具同步會失敗（不影響其他工具）。
-- 新增工具也必須新增其版本資料；未確認版本或日期時，先維持不上架狀態供審核。不得以版本資訊需求為由修改原工具 Repo。
+- 新增工具也必須新增其版本資料；未確認版本或日期時，先維持不上架狀態供審核。不得以版本資訊需求為由修改原工具 Repo。**例外（擁有者 2026-12-15 核准）**：座位、掃地、段考、老師隨手記四個 repo 的部署設定已加上發布 `version.json`（只改部署流程，不改工具程式）。之後若要再改原工具 Repo，仍須擁有者同意。
 
 ## 9. GitHub Actions 自動同步（2026-10-15 新增）
 - Workflow：`.github/workflows/sync-tool-releases.yml`，排程**每 3 小時**一次（臺灣時間 01:17、04:17、07:17、10:17、13:17、16:17、19:17、22:17；2026-10-18 由每日一次改為每 3 小時），也可在 Actions 頁面點 **Sync tool releases → Run workflow** 手動執行。
@@ -72,7 +72,7 @@
 - 只有真的偵測到新版，才更新 `tools.json` 與 HTML 備援內容、由 `github-actions[bot]` 提交；不修改工具程式、不修改卡片連結、不自動變更首頁本身的 v1.x 版號。
 - 若 GitHub Actions 回報沒有寫入權限，請到 Repository → Settings → Actions → General → Workflow permissions 選擇 **Read and write permissions**；如組織政策禁止，需由管理員協助。不放個人存取 Token 在程式碼中。
 - 檢查失敗請在 GitHub → Actions → Sync tool releases 查看日誌；修復原始版本資料或同步腳本後重新執行，勿硬填資料。新工具需擁有者先核准，再由維護者有意識地擴充白名單與驗證策略。
-- GitHub Actions 的 `schedule` 可能略微延遲；靜態網頁沒有即時推播，每 3 小時同步是定期檢查，不是發布瞬間就同步；實測 GitHub 排程常延遲數小時（2026-10-16／17 設定 09:17，實際約 13:40 才執行；2026-12 實際約每 8～20 小時才跑一次）。自帶發布日的工具由第 8 節的即時層補上，其餘工具要立即更新時手動 Run workflow。
+- GitHub Actions 的 `schedule` 可能略微延遲；靜態網頁沒有即時推播，每 3 小時同步是定期檢查，不是發布瞬間就同步；實測 GitHub 排程常延遲數小時（2026-10-16／17 設定 09:17，實際約 13:40 才執行；2026-12 實際約每 8～20 小時才跑一次）。首頁畫面由第 8 節的即時層即時補上（八個工具皆適用）；要讓 `tools.json` 與備援文字立即寫回時手動 Run workflow。座位、掃地、段考在同步腳本仍以專用規則查證，`versionJson` 只供即時層使用；老師隨手記改讀 `version.json` 的 `releaseDate`。
 
 ## 10. 第四張施工中卡片與特別授權（2026-10-15）
 - 使用者已明確核准第四張「平時成績小幫手」，連結本站 `/grade-deploy/`，僅為標示「🚧 施工中」的自助部署原型，不代表程式已可安裝／更新。

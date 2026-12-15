@@ -1,6 +1,6 @@
 {
   "name": "Teacher Hub｜教師小幫手",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "updated": "2026-12-15",
-  "changes": "工具卡片版本改為即時讀取各工具發布的 version.json，不必等排程同步。"
+  "changes": "八個工具都會發布 version.json，首頁卡片版本全部即時對應各程式最新版。"
 }
