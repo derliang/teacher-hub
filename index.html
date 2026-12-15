@@ -334,13 +334,18 @@ a.card:hover .go svg{translate:3px 0}
 <div class="wrap"><p class="empty" id="empty" role="status" hidden>沒有符合的工具，請換個關鍵字試試。</p></div>
 </main>
 
-<footer class="foot-site"><div class="wrap"><div class="fhead"><strong>Teacher Hub · Made for Teachers</strong><a class="top-link" href="#top">回到頂端 ↑</a></div><p class="fnote">每一個小工具，都是為了讓老師的日常更輕鬆。</p><div class="flegal"><span class="cr">© 2026 derliang｜保留所有權利｜限非營利使用｜<a href="https://github.com/derliang/teacher-hub/blob/main/LICENSE.md" target="_blank" rel="noopener">授權說明</a></span><span class="version-meta" id="site-version" aria-live="polite">首頁版本 v1.24.0｜更新日期 2026-12-15</span></div></div></footer>
+<footer class="foot-site"><div class="wrap"><div class="fhead"><strong>Teacher Hub · Made for Teachers</strong><a class="top-link" href="#top">回到頂端 ↑</a></div><p class="fnote">每一個小工具，都是為了讓老師的日常更輕鬆。</p><div class="flegal"><span class="cr">© 2026 derliang｜保留所有權利｜限非營利使用｜<a href="https://github.com/derliang/teacher-hub/blob/main/LICENSE.md" target="_blank" rel="noopener">授權說明</a></span><span class="version-meta" id="site-version" aria-live="polite">首頁版本 v1.25.0｜更新日期 2026-12-15</span></div></div></footer>
 
 <script>
 fetch('./site.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('metadata');return r.json()}).then(m=>{if(/^\d+\.\d+\.\d+$/.test(m.version)&&/^\d{4}-\d{2}-\d{2}$/.test(m.updated)){document.getElementById('site-version').textContent='首頁版本 v'+m.version+'｜更新日期 '+m.updated}}).catch(()=>{});
 
-// 個別工具版本以 tools.json 為單一來源；讀取失敗時保留 HTML 的備援內容。
-fetch('./tools.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('metadata');return r.json()}).then(data=>{for(const item of data.tools||[]){if(!/^[a-z0-9-]+$/.test(item.id)||!/^\d+(?:\.\d+)*$/.test(item.version)||!/^\d{4}-\d{2}-\d{2}$/.test(item.releaseDate))continue;const el=document.querySelector('[data-tool="'+item.id+'"]');if(!el)continue;el.querySelector('strong').textContent='v'+item.version;el.querySelector('.date').textContent='發布：'+item.releaseDate}}).catch(()=>{});
+// 個別工具版本分三層，任一層失敗都保留上一層：HTML 備援文字 → tools.json（核准名單與已查證版本，排程同步）→ 各工具自己發布的 version.json（即時）。
+// 即時層只讀 tools.json 已核准、網址在本帳號 GitHub Pages 且自帶發布日（dateFromVersionJson）的工具；版號不得倒退、日期不得晚於臺灣今天。
+const TOOL_VER=/^\d+(?:\.\d+){0,3}$/,TOOL_DAY=/^\d{4}-\d{2}-\d{2}$/;
+function cmpVer(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
+function showTool(id,version,day){const el=document.querySelector('[data-tool="'+id+'"]');if(!el)return;el.querySelector('strong').textContent='v'+version;el.querySelector('.date').textContent='發布：'+day}
+function liveTool(item){const m=/^https:\/\/derliang\.github\.io\/([A-Za-z0-9._-]+)\/(?:[A-Za-z0-9._-]+\/)*version\.json$/.exec(item.versionJson||'');if(item.dateFromVersionJson!==true||!m||item.source!=='https://github.com/derliang/'+m[1])return;const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date());fetch(item.versionJson,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('live');return r.json()}).then(live=>{const v=String(live.version||'').replace(/^v/,''),d=String(live.releaseDate||'');if(!TOOL_VER.test(v)||!TOOL_DAY.test(d)||d>today||cmpVer(v,item.version)<=0||d<item.releaseDate)return;showTool(item.id,v,d)}).catch(()=>{})}
+fetch('./tools.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('metadata');return r.json()}).then(data=>{for(const item of data.tools||[]){if(!/^[a-z0-9-]+$/.test(item.id)||!TOOL_VER.test(item.version)||!TOOL_DAY.test(item.releaseDate))continue;showTool(item.id,item.version,item.releaseDate);liveTool(item)}}).catch(()=>{});
 
 // 搜尋涵蓋「立即可用」與「GAS 部署」兩區；整區都沒有符合時，連區段一起收起。
 const nav=document.getElementById('nav'),search=document.getElementById('search'),sbtn=document.getElementById('sbtn'),empty=document.getElementById('empty');

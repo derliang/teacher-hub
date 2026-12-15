@@ -56,6 +56,7 @@
 ## 8. 每張工具卡片的最新版號與發布日期（2026-10-15 起）
 - **每張卡片**必須顯示「v版本號｜發布：YYYY-MM-DD」，指該工具本身最近一次正式發布，不是 Teacher Hub 的發布日期。
 - `tools.json` 是各工具版本資訊的唯一來源；`index.html` 每張卡片保留對應的備援文字。修改時兩者須一致。
+- **即時層（2026-12-15 起）**：首頁載入時先套 `tools.json`，再讀 `dateFromVersionJson` 為真的工具自己發布的 `version.json`（必須是 `https://derliang.github.io/<repo>/…version.json`，且 `source` 為同名 repo）。只在版號較新、`releaseDate` 有效、不晚於臺灣今天、不早於 `tools.json` 記錄時顯示；否則保留 `tools.json`。這只改畫面，不寫回 `tools.json`；寫回仍由第 9 節的排程負責。沒有自帶發布日的工具不走即時層，不得在前端推測日期。
 - 來源優先順序：正式版程式的集中版號／版本日期常數，其次該 Repo 的可靠發布紀錄（Release、Tag、README 版本日及與版本發布相符的 commit）。**GitHub 最近 commit 日期不一定是發布日**，不得直接冒充。
 - 部分程式的 HTML `<title>` 可能與版本常數不同步（段考小幫手曾因此停在 v2.22.1，已於 v2.28.3 改為由 `APP_VERSION` 產生）；一律以程式的版本常數為準，不看靜態標題。
 - 每次原工具正式發版後，接手者核對公開版與 GitHub 原始碼、確認版本日期，再更新 `tools.json` 與 HTML 備援文字；若缺少可靠日期，先查證，**不得填今天日期或憑空推測**。
@@ -71,7 +72,7 @@
 - 只有真的偵測到新版，才更新 `tools.json` 與 HTML 備援內容、由 `github-actions[bot]` 提交；不修改工具程式、不修改卡片連結、不自動變更首頁本身的 v1.x 版號。
 - 若 GitHub Actions 回報沒有寫入權限，請到 Repository → Settings → Actions → General → Workflow permissions 選擇 **Read and write permissions**；如組織政策禁止，需由管理員協助。不放個人存取 Token 在程式碼中。
 - 檢查失敗請在 GitHub → Actions → Sync tool releases 查看日誌；修復原始版本資料或同步腳本後重新執行，勿硬填資料。新工具需擁有者先核准，再由維護者有意識地擴充白名單與驗證策略。
-- GitHub Actions 的 `schedule` 可能略微延遲；靜態網頁沒有即時推播，每 3 小時同步是定期檢查，不是發布瞬間就同步；實測 GitHub 排程常延遲數小時（2026-10-16／17 設定 09:17，實際約 13:40 才執行）。
+- GitHub Actions 的 `schedule` 可能略微延遲；靜態網頁沒有即時推播，每 3 小時同步是定期檢查，不是發布瞬間就同步；實測 GitHub 排程常延遲數小時（2026-10-16／17 設定 09:17，實際約 13:40 才執行；2026-12 實際約每 8～20 小時才跑一次）。自帶發布日的工具由第 8 節的即時層補上，其餘工具要立即更新時手動 Run workflow。
 
 ## 10. 第四張施工中卡片與特別授權（2026-10-15）
 - 使用者已明確核准第四張「平時成績小幫手」，連結本站 `/grade-deploy/`，僅為標示「🚧 施工中」的自助部署原型，不代表程式已可安裝／更新。
