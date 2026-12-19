@@ -49,6 +49,10 @@
 
 - 任何檔案、程式碼、測試資料、文件、commit 訊息、PR 說明，一律不得出現作者的真實中文姓名或所屬學校名稱；署名只用公開代號 derliang，學校一律寫「○○中學」。commit 作者名一律用 derliang。寫入前自查，違者退回。
 
-## 本機 pre-push
+## 本機 CI（範圍化 pre-push）
 
-- push 前會自動執行 `python scripts/check_design.py`、`python scripts/test_check_design.py` 與 `node --test scripts/test_deploy_frontend.mjs scripts/test_wizard_contract.mjs`（約 2 秒，離線），沒過就擋下 push。新 clone 先執行 `git config core.hooksPath .githooks` 啟用。
+- `.githooks/pre-push` 只轉呼叫 `.ci/ci-runner.py`，設定在 `.ci/scopes.json`。快速全套（約 2 秒，離線）是：`python scripts/check_design.py`、`python scripts/test_check_design.py`、`python scripts/test_sync_tool_releases.py` 與 `node --test scripts/test_deploy_frontend.mjs scripts/test_wizard_contract.mjs`，沒過就擋下 push。新 clone 先執行 `git config core.hooksPath .githooks` 啟用。
+- 範圍：只改 `README.md`、`MAINTENANCE.md`、`PAGES-REPAIR.md`、`docs/PUBLISHING.md`（沒有測試讀取）不跑測試；改 hook 或 `.ci/` 只做 runner 自我檢查；其他檔案一律跑上面的全套——`check_design.py` 會掃全部 html、`CHANGELOG.md`、`site.json`、`tools.json`、`docs/design/*`，契約測試會讀 `CLAUDE.md` 與 `docs/deploy/*.md`，所以沒有再細分。同內容測過全綠會命中快取；同一 repo 同時只跑一組測試（機器鎖）。
+- 不提供跳過旗標，不要用 `--no-verify`。強制全套：`PRE_PUSH_FULL=1`；看會跑什麼：`PRE_PUSH_DRYRUN=1 PRE_PUSH_FILES=檔名 python .ci/ci-runner.py plan`。
+- **合併前關卡（整合者併 PR 前必跑）**：`python .ci/ci-runner.py gate`（目前與全套相同；本專案沒有 E2E）。新增測試或讓測試讀新檔案時，同步改 `.ci/scopes.json`。
+- 規則與工具來源：claude-skills 的 `共同記憶/WORKFLOW.md`〈本機 CI：範圍化測試〉。
