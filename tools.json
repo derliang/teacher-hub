@@ -58,7 +58,7 @@
     },
     {
       "id": "comment-helper",
-      "version": "1.21.0",
+      "version": "1.22.1",
       "releaseDate": "2026-12-19",
       "source": "https://github.com/derliang/comment-helper",
       "versionJson": "https://derliang.github.io/comment-helper/version.json",
