@@ -40,8 +40,8 @@
     },
     {
       "id": "survey-feedback-helper",
-      "version": "0.2.24",
-      "releaseDate": "2026-12-24",
+      "version": "0.2.28",
+      "releaseDate": "2026-12-25",
       "source": "https://github.com/derliang/survey-feedback-helper",
       "versionJson": "https://derliang.github.io/survey-feedback-helper/version.json",
       "dateFromVersionJson": true,
