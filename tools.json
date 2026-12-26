@@ -40,8 +40,8 @@
     },
     {
       "id": "survey-feedback-helper",
-      "version": "0.2.30",
-      "releaseDate": "2026-12-25",
+      "version": "0.2.32",
+      "releaseDate": "2026-12-26",
       "source": "https://github.com/derliang/survey-feedback-helper",
       "versionJson": "https://derliang.github.io/survey-feedback-helper/version.json",
       "dateFromVersionJson": true,
@@ -67,7 +67,7 @@
     },
     {
       "id": "zero-credit-checker",
-      "version": "1.1.2",
+      "version": "1.3.0",
       "releaseDate": "2026-12-26",
       "source": "https://github.com/derliang/zero-credit-checker",
       "versionJson": "https://derliang.github.io/zero-credit-checker/version.json",
