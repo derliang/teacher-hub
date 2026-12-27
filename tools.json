@@ -76,8 +76,8 @@
     },
     {
       "id": "class-swap-web",
-      "version": "0.9.8",
-      "releaseDate": "2026-12-22",
+      "version": "0.9.9",
+      "releaseDate": "2026-12-27",
       "source": "https://github.com/derliang/class-swap-web",
       "versionJson": "https://derliang.github.io/class-swap-web/version.json",
       "dateEvidence": "version.json version and the commit that first set it"
