@@ -67,8 +67,8 @@
     },
     {
       "id": "zero-credit-checker",
-      "version": "1.24.8",
-      "releaseDate": "2026-12-28",
+      "version": "1.26.1",
+      "releaseDate": "2026-12-29",
       "source": "https://github.com/derliang/zero-credit-checker",
       "versionJson": "https://derliang.github.io/zero-credit-checker/version.json",
       "dateFromVersionJson": true,
